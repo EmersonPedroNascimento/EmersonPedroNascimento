@@ -1,0 +1,50 @@
+name: Atualizar cartões de estatísticas
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-statistics
+  cancel-in-progress: false
+
+jobs:
+  update-cards:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar o repositório do perfil
+        uses: actions/checkout@v6
+
+      - name: Gerar cartão de estatísticas
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: stats
+          options: username=EmersonPedroNascimento&show_icons=true&theme=dark&include_all_commits=true&locale=pt-br
+          path: profile/github-stats.svg
+          token: ${{ secrets.PRIVATE_STATS_TOKEN || secrets.GITHUB_TOKEN }}
+          fail_on_error: true
+
+      - name: Gerar cartão de linguagens
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: top-langs
+          options: username=EmersonPedroNascimento&theme=dark&layout=compact&custom_title=Tecnologias&langs_count=9
+          path: profile/top-langs.svg
+          token: ${{ secrets.PRIVATE_STATS_TOKEN || secrets.GITHUB_TOKEN }}
+          fail_on_error: true
+
+      - name: Publicar cartões atualizados
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add profile/github-stats.svg profile/top-langs.svg
+          if git diff --cached --quiet; then
+            echo "Os cartões não tiveram alterações."
+            exit 0
+          fi
+          git commit -m "Atualizar cartões de estatísticas"
+          git push

@@ -32,7 +32,8 @@ Atuo como **tutor técnico no projeto Florescendo Talentos, na CESAR School**, c
 
 ### 📊 Estatísticas
 
-<p>
-  <img alt="Estatísticas do GitHub" height="180" src="https://github-readme-stats.vercel.app/api?username=EmersonPedroNascimento&show_icons=true&theme=dark&include_all_commits=true&locale=pt-br" />
-  <img alt="Linguagens mais utilizadas nos repositórios" height="180" src="https://github-readme-stats.vercel.app/api/top-langs/?username=EmersonPedroNascimento&theme=dark&layout=compact&custom_title=Tecnologias&langs_count=9" />
-</p>
+![Estatísticas do GitHub](./profile/github-stats.svg)
+
+![Linguagens mais utilizadas nos repositórios](./profile/top-langs.svg)
+
+*Cartões atualizados automaticamente pelo GitHub Actions.*
