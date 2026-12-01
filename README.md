@@ -32,8 +32,11 @@ Atuo como **tutor técnico no projeto Florescendo Talentos, na CESAR School**, c
 
 ### 📊 Estatísticas
 
-![Estatísticas do GitHub](./profile/github-stats.svg)
-
-![Linguagens mais utilizadas nos repositórios](./profile/top-langs.svg)
+<table>
+  <tr>
+    <td><img src="./profile/github-stats.svg" alt="Estatísticas do GitHub" width="467" /></td>
+    <td><img src="./profile/top-langs.svg" alt="Linguagens mais utilizadas nos repositórios" width="300" /></td>
+  </tr>
+</table>
 
 *Cartões atualizados automaticamente pelo GitHub Actions.*
